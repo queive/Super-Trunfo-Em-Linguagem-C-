@@ -13,6 +13,7 @@ char CodcartaB[4];
 char nomeB[20];
 int populacaoB, TuristicoB;
 float AreaB, PibB;
+//Primeira Carta
 printf("Cadastro da Carta A\n");
 printf("\n");
 printf("Informe o estado -  A: ");
