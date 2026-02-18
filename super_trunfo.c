@@ -13,10 +13,12 @@ int main(){
  // Cadastro Manual Carta 1
  
  // Variaveis Primeira Carta
-char estadoA;
+
+ char estadoA;
 char CodcartaA[4];
 char nomeA[20];
-int populacaoA, TuristicoA;
+unsigned long int populacaoA;
+int TuristicoA;
 float AreaA, PibA;
 
 printf("Cadastro da Carta A\n");
@@ -41,16 +43,19 @@ scanf("%i", &TuristicoA);
 /*char estadoA = 'A';
 char CodcartaA[4] = "A01";
 char nomeA[20] = "São_Paulo";
-int populacaoA = 12325000, TuristicoA = 50;
+unsigned long int populacaoA = 12325000;
+int TuristicoA = 50;
 float AreaA = 1521.11, PibA = 699.28;
 */
 
 //Cadastro Manual Carta 2
 //Variaveis Segunda Carta
+
 char EstadoB;
 char CodcartaB[4];
 char nomeB[20];
-int populacaoB, TuristicoB;
+unsigned long int populacaoB;
+int TuristicoB;
 float AreaB, PibB;
 
 
@@ -77,42 +82,56 @@ scanf("%i", &TuristicoB);
 /*char EstadoB = 'B';
 char CodcartaB[4] = "B02";
 char nomeB[20] = "RIo_de_Janeiro";
-int populacaoB = 6748000, TuristicoB = 30;
+unsigned long int populacaoB = 6748000;
+int TuristicoB = 30;
 float AreaB = 300.50, PibB = 300.50;
 */
 
 //Densidade Populacional
-float DensidadePOPA = (float) populacaoA / AreaA;
+float DensidadePOPA = (float) (populacaoA / AreaA);
 float DensidadePOPB = (float) populacaoB / AreaB;
 
 //PIB per Capita
 float PIBperA = (float) (PibA * 1000000000) / populacaoA;
 float PIBperB = (float) (PibB * 1000000000) / populacaoB;
 
+//super poder
+float SuperA = (float) (populacaoA + TuristicoA + AreaA + PibA + PIBperA) - DensidadePOPA;
+float SuperB = (float) (populacaoB + TuristicoB + AreaB + PibB + PIBperB) - DensidadePOPB;
+
+// calculo
 //Retorno
 printf("\n");
 printf("Carta 1:\n");
 printf("1° Carta Estado escolhido foi: %c\n", estadoA);
 printf("1° Carta codigo foi: %s\n", CodcartaA);
 printf("1° Carta nome escolhido foi: %s\n", nomeA);
-printf("1° Carta numero da população é: %i\n", populacaoA);
+printf("1° Carta número da população é: %i\n", populacaoA);
 printf("1° Carta tamanho da área é: %.2fkm²\n", AreaA);
 printf("1° Carta Valor do PIB é: %.2f Bilhões de Reais\n", PibA);
-printf("1° Carta Numero de pontos Turisticos é: %i\n", TuristicoA);
+printf("1° Carta Número de pontos Turísticos é: %i\n", TuristicoA);
 printf("1° Carta Densidade Populacional: %.2f hab/km²\n", DensidadePOPA);
-printf("1° Carta PIB per Capita: %.2f reais", PIBperA);
+printf("1° Carta PIB per Capita: %.2f reais\n", PIBperA);
 printf("\n");
 printf("Carta 2:\n");
 printf("2° Carta Estado escolhido foi: %c\n", EstadoB);
 printf("2° Carta codigo foi: %s\n", CodcartaB);
 printf("2° Carta nome escolhido foi: %s\n", nomeB);
-printf("2° Carta numero da população é: %i\n", populacaoB);
+printf("2° Carta número da população é: %i\n", populacaoB);
 printf("2° Carta tamanho da área é: %.2fkm²\n", AreaB);
 printf("2° Carta Valor do PIB é: %.2f Bilhões de Reais\n", PibB);
-printf("2° Carta Numero de pontos Turisticos é: %i\n", TuristicoB);
+printf("2° Carta Número de pontos Turísticos é: %i\n", TuristicoB);
 printf("2° Carta Densidade Populacional: %.2f hab/km²\n", DensidadePOPB);
-printf("2° Carta PIB per Capita: %.2f reais", PIBperB);
-
+printf("2° Carta PIB per Capita: %.2f reais\n", PIBperB);
+printf("\n");
+printf("Comparação de cartas:\n");
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - População: %d\n", populacaoA > populacaoB);
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - Área: %d\n", AreaA > AreaB);
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - PIB: %d\n", PibA > PibB);
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - Pontos Turísticos: %d\n", TuristicoA > TuristicoB);
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - Densisade Populacional: %d\n", DensidadePOPA < DensidadePOPB);
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - PIB per Capita: %d\n", PIBperA > PIBperB);
+printf("(1 = carta 1 Venceu / 0 = carta 2 venceu) - Super Poder: %d\n", SuperA > SuperB);
 
     return 0;
 }
